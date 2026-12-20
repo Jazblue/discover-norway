@@ -41,3 +41,9 @@ the page. Internet connection required for photos to display.
 - Expand to Sweden, Denmark, Finland, Iceland.
 - Add a print-friendly stylesheet.
 - Serve tiles/images locally for offline use.
+
+## Viewing
+
+- Live: https://jazblue.github.io/discover-norway/
+- Repo: https://github.com/Jazblue/discover-norway
+- Source kept locally at `C:\Users\Administrator\Documents\DiscoverNorway\`

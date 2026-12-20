@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Discover Norway — A Travel Magazine Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{--navy:#0d1a30;--white:#fafafa;--blue:#2a7ecc;--accent:#3a9bd5;--light:#e8edf5;}
+body{margin:0;font-family:Arial,sans-serif;background:var(--navy);color:var(--white);line-height:1.6;}
+header{position:relative;height:100vh;background:url('https://upload.wikimedia.org/wikipedia/commons/3/32/Operahuset_Oslo_2022-08-17_02.jpg') center/cover no-repeat fixed;}
+.header-inner{position:relative;z-index:2;max-width:1100px;margin:auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;}
+.hero-title{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.hero-title h1{font-size:3.5rem;margin:0;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);text-align:center;padding:0 1rem;}
+nav{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.5);padding:1rem 2rem;border-radius:4px;z-index:2;}
+nav a{color:var(--white);margin-right:1rem;text-decoration:none;font-weight:bold;}
+.nav-links{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+section{max-width:1100px;margin:auto;padding:2rem 1.5rem;}
+h2{color:var(--blue);border-bottom:2px solid var(--accent);padding-bottom:.5rem;margin-bottom:1.5rem;}
+.card img{cursor:zoom-in;}
+.zoomable{cursor:zoom-in;}
+table{width:100%;border-collapse:collapse;margin:1rem 0;}
+th,td{padding:.6rem;border-bottom:1px solid #34456b;text-align:left;vertical-align:top;}
+th{color:var(--accent);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;}
+.card{background:#1a2a44;border-radius:6px;overflow:hidden;transition:transform .2s;}
+.card:hover{transform:translateY(-4px);}
+.card img{width:100%;display:block;}
+.card .body{padding:1rem;}
+.card .meta{font-size:.8rem;color:#aaa;margin-top:.5rem;}
+.maplink{display:inline-block;margin-top:.5rem;color:#3a9bd5;text-decoration:none;font-size:.9rem;}
+/* Lightbox */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);align-items:center;justify-content:center;z-index:9999;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:90vw;max-height:80vh;box-shadow:0 10px 30px rgba(0,0,0,.6);}
+#lightbox .caption{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;padding:1rem;font-size:.9rem;}
+#lightbox .close{position:absolute;top:20px;right:30px;color:#fff;font-size:3rem;cursor:pointer;z-index:2;}
+/* Mobile nav */
+.nav-toggle{display:none;}
+@media(max-width:768px){
+  .nav-toggle{display:block;}
+  .nav-links{display:none;flex-direction:column;width:100%;padding:1rem 0;gap:1rem;background:rgba(5,10,21,.95);border-top:1px solid rgba(255,255,255,.1);margin-top:1rem;}
+  .nav-links.active{display:flex;}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner" style="max-width:1100px;margin:auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;">
+  <div class="logo">Discover Norway <span>&#127475;&#127476;</span></div>
+  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#geography">Geography</a>
+    <a href="#boating">Boating &amp; Coastal Life</a>
+    <a href="#places">Places</a>
+    <a href="#coastal-gems">Coastal Gems</a>
+    <a href="#lifestyle">People &amp; Lifestyle</a>
+    <a href="#travel">Travel from England</a>
+    <a href="#map">Map</a>
+  </nav>
+</div>
+<div class="hero-title"><h1>Explore Norway’s Fjords, Harbours &amp; Coastal Life</h1></div>
+</header>
+
+<section id="geography">
+<h2>Geography &amp; History</h2>
+<p>Norway occupies the western side of the Scandinavian Peninsula, stretching 2,500 km along the North Atlantic and Arctic oceans. Its terrain is famously rugged: deep <strong>fjords</strong> carve into mountain ranges, glaciers crown plateaus, and thousands of islands dot the coast. The country boasts the world’s longest coastline (≈ 100,000 km) and the northernmost point, <em>Nordkapp</em>, sits above the Arctic Circle.</p>
+<p>Historically, Norway unified in 1814, gained independence from Sweden in 1905, remained neutral during WWII, and discovered North Sea oil in the 1970s – a turn that transformed its welfare state into one of the world’s wealthiest societies.</p>
+<ul>
+<li>Fjords: Geirangerfjord, Nærøyfjord, Lysefjord.</li>
+<li>Mountains: Galdhøpiggen (2,469 m), the highest peak.</li>
+<li>Islands: Lofoten, Vesterålen, Senja.</li>
+<li>Regions: Northern (Tromsø, Finnmark), Central (Trøndelag), Western (Bergen, Stavanger), Southern (Kristiansand).</li>
+</ul>
+<p>Source: <a href="https://www.ssb.no/en">Statistics Norway</a> &amp; <a href="https://en.wikipedia.org/wiki/Norway">Wikipedia</a>.</p>
+</section>
+
+<section id="boating">
+<h2>Boating &amp; Coastal Life</h2>
+<p>Norwegian coastal culture is inseparable from the sea. The <strong>Hurtigruten</strong> coastal steamship has linked ports from Bergen to Kirkenes since 1893, carrying mail, passengers, and fish. Traditional <em>stemmerbåter</em> (clinker‑built fishing boats) and modern leisure yachts share marinas in every fjord. Recreational sailing routes such as the <strong>Kystvegen</strong> (Coastal Highway by sea) and the <strong>Nordlandsvegen</strong> offer multi‑day voyages past remote villages.</p>
+<div class="grid">
+<div class="card zoomable" data-credit="CC BY 4.0 — Commons: Net boat with sails">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Net_boat_with_sails.jpg" alt="Net boat with sails" loading="lazy">
+</div>
+<div class="card zoomable" data-credit="CC BY-SA 3.0 — Commons: Seilskute bygging Moldegård">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Seilskute_bygging_Moldeg%C3%A5rd.png" alt="Seilskute bygging Moldegård" loading="lazy">
+</div>
+<div class="card zoomable" data-credit="CC BY-SA 3.0 — Commons: Seiling i Trondheimsfjorden">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Seiling_i_Trondheimsfjorden.jpg" alt="Seiling i Trondheimsfjorden" loading="lazy">
+</div>
+<div class="card zoomable" data-credit="CC BY-SA 3.0 — Commons: Tjøme Vrengensundet">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Tj%C3%B8me_Vrengensundet_a.JPG" alt="Tjøme Vrengensundet" loading="lazy">
+</div>
+</div>
+</section>
+
+<section id="places">
+<h2>Places Worth Exploring</h2>
+<div class="grid">
+<div class="card zoomable" data-credit="CC BY 4.0 — Commons: Bergen view">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Bergen_view.jpg" alt="Bergen view" loading="lazy">
+  <div class="body">
+    <h3>Bergen</h3>
+    <p>Known as the Gateway to the Fjords, Bergen surrounds one of the world’s most deeply indented fjord landscapes. The historic Bryggen wharf is a UNESCO World Heritage site.</p>
+    <a class="maplink" href="https://www.openstreetmap.org/?lat=60.3913&lon=5.3221#map=11/60.3913/5.3221">View on OpenStreetMap</a>
+  </div>
+</div>
+<div class="card zoomable" data-credit="CC BY 4.0 — Commons: Arctic Cathedral Tromsø">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Arctic_Cathedral.JPG" alt="Arctic Cathedral Tromsø" loading="lazy">
+  <div class="body">
+    <h3>Tromsø</h3>
+    <p>Inside the Arctic Circle, Tromsø is the northern capital, famous for the midnight sun in summer and the northern lights in winter. The Arctic Cathedral is an iconic modern church.</p>
+    <a class="maplink" href="https://www.openstreetmap.org/?lat=69.6647&lon=18.9541#map=11/69.6647/18.9541">View on OpenStreetMap</a>
+  </div>
+</div>
+<div class="card zoomable" data-credit="CC BY 4.0 — Commons: Ålesund from Aksla">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/9/94/%C3%85lesund_view_from_Aksla_-_panoramio_%283%29.jpg" alt="Ålesund from Aksla" loading="lazy">
+  <div class="body">
+    <h3>Ålesund</h3>
+    <p>Art‑nouveau town rebuilt after a 1904 fire, Ålesund is spread over seven islands and famous for its Aksla viewpoint overlooking the sea.</p>
+    <a class="maplink" href="https://www.openstreetmap.org/?lat=62.4750&lon=6.1475#map=11/62.4750/6.1475">View on OpenStreetMap</a>
+  </div>
+</div>
+<div class="card zoomable" data-credit="CC BY 4.0 — Commons: Lofoten – Reine">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Lofoten_-_Fischerdorf_Reine.jpg" alt="Lofoten – Reine" loading="lazy">
+  <div class="body">
+    <h3>Lofoten – Reine</h3>
+    <p>One of the most photographed fishing villages in Norway, Reine lies amid dramatic peaks and turquoise waters, a true Arctic summer midnight‑sun gem.</p>
+    <a class="maplink" href="https://www.openstreetmap.org/?lat=68.1&lon=14.25#map=11/68.1/14.25">View on OpenStreetMap</a>
+  </div>
+</div>
+<div class="card zoomable" data-credit="CC BY‑SA 3.0 — Commons: Geiranger Skageflå">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Geirangerfjord2.jpg" alt="Geiranger Skageflå" loading="lazy">
+  <div class="body">
+    <h3>Geirangerfjord</h3>
+    <p>A UNESCO World Heritage site, Geirangerfjord is famed for its cascading waterfalls, lush valleys and the iconic Seven Sisters mountain.</p>
+    <a class="maplink" href="https://www.openstreetmap.org/?lat=62.1078&lon=7.1685#map=11/62.1078/7.1685">View on OpenStreetMap</a>
+  </div>
+</div>
+<div class="card zoomable" data-credit="Unsplash licence — Commons: Stavanger (Unsplash)">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Stavanger%2C_Norway_%28Unsplash%29.jpg" alt="Stavanger (Unsplash)" loading="lazy">
+  <div class="body">
+      <h3>Stavanger</h3>
+      <p>Home to the prehistoric Stavanger Museum and the iconic Lysefjord with the Preikestolen (Pulpit Rock) cliff.</p>
+      <a class="maplink" href="https://www.openstreetmap.org/?lat=58.9732&lon=5.7327#map=11/58.9732/5.7327">View on OpenStreetMap</a>
+    </div>
+  </div>
+  <div class="card zoomable" data-credit="CC BY 4.0 — Commons: Oslo Opera House">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Operahuset_Oslo_2022-08-17_02.jpg" alt="Oslo Opera House" loading="lazy">
+    <div class="body">
+      <h3>Oslo</h3>
+      <p>Capital city on the Oslofjord. Highlights include the Aker Brygge waterfront, the Oslo Opera House, the Nobel Peace Centre and Tjuvholmen harbour, plus day trips to the Viking Ship Museum and Akershus Fortress.</p>
+      <a class="maplink" href="https://www.openstreetmap.org/?lat=59.9139&lon=10.7522#map=11/59.9139/10.7522">View on OpenStreetMap</a>
+    </div>
+  </div>
+  </div>
+  </section>
+
+  <section id="coastal-gems">
+  <h2>Smaller Coastal Gems Worth a Slow Visit</h2>
+  <p>These harbour towns are quieter, often ferry stops, and perfect for a two‑ or three‑day escape. They pair well with the big‑name fjords on a self‑drive or sailing itinerary.</p>
+  <ul>
+  <li><strong>Molde</strong> – the ‘Rose City’ with the Tustna viewpoint and the old town’s canal wharf.</li>
+  <li><strong>Sortland</strong> – the world’s northernmost town, a gateway to the Arctic wilderness.</li>
+  <li><strong>Florø</strong> – a small fishing harbour in Romsdal where the Hurtigruten still docks.</li>
+  <li><strong>Bodø</strong> – a modern northern gateway between Lofoten and the Arctic Circle, home to Lofbotn art museum and an energetic café scene.</li>
+  </ul>
+  <p>Source: <a href="https://www.visitnorway.com">Visit Norway</a>.</p>
+  </section>
+
+<section id="lifestyle">
+<h2>Norwegian People &amp; Lifestyle</h2>
+<p>Work‑life balance is a national priority. The standard workweek is 37.5 hours, and five weeks of paid vacation are guaranteed. Parental leave generously allows 49 weeks at full pay (or 59 weeks at 80 %). Norwegian cuisine leans on seafood—<em>rakfisk</em> (fermented fish), <em>klippfisk</em> (dried cod), and fresh shrimp—while reindeer and cloudberries appear in the north. Weekends often involve <em>friluftsliv</em> (open‑air life): hiking, berry‑picking, or simply sitting by the water.</p>
+<ul>
+<li><strong>Housing:</strong> Many live in compact, energy‑efficient apartments in city blocks; detached cabins are common in rural areas.</li>
+<li><strong>Transport:</strong> Public transport is extensive; trains (Norway Rail), buses, and ferries connect towns. The <em>Vy</em> public transport card works nationwide.</li>
+<li><strong>Outdoor activities:</strong> Skiing (both alpine and cross‑country), fishing, glacier hiking, and dog‑sledding are popular.</li>
+</ul>
+<p>Source: <a href="https://www.nav.no/en">Norwegian Labour and Welfare Administration</a> &amp; <a href="https://www.visitnorway.com">Visit Norway</a>.</p>
+</section>
+
+<section id="travel">
+<h2>Travel from England</h2>
+<p>Direct flights from London (LHR) to Oslo (OSL) take about 2 h 45 min; SAS, Norwegian, and British Airways operate year‑round. Seasonal summer flights also serve Bergen (BGO) and Tromsø (TOS). The ferry from Newcastle to Oslo runs year‑round (≈ 16 h) with DFDS and Color Line; summer sailings extend to Kristiansand and Stavanger.</p>
+<table>
+<thead><tr><th>Item</th><th>Approx. Cost (GBP)</th></tr></thead>
+<tbody>
+<tr><td>Return flight London‑Oslo (economy)</td><td>£180–£350</td></tr>
+<tr><td>Return ferry Newcastle‑Oslo (car + 2 passengers)</td><td>£250–£400</td></tr>
+<tr><td>Mid‑range hotel double room (per night)</td><td>£80–£130</td></tr>
+<tr><td>Meal at a casual restaurant</td><td>£12–£18</td></tr>
+<tr><td>Pint of local beer (0.5 L)</td><td>£6–£9</td></tr>
+</tbody>
+</table>
+<p>Best time to visit: late May–September for mild coastal weather and midnight sun (north); February–March for northern lights and ski season. Pack layers – even summer evenings can be cool.</p>
+<p>Source: <a href="https://www.numbeo.com/norway">Numbeo cost of living</a>, <a href="https://www.dfds.com">DFDS ferries</a>, <a href="https://www.sas.com">SAS flights</a>.</p>
+</section>
+
+<section id="map">
+<h2>Interactive Map &amp; Destination Links</h2>
+<div id="norway-map" style="height:420px;width:100%;border-radius:8px;position:relative;z-index:0;"></div>
+<p>Click any destination name below to jump to its OpenStreetMap location:</p>
+<ul>
+<li><a href="https://www.openstreetmap.org/?lat=59.9139&lon=10.7522#map=11/59.9139/10.7522">Oslo</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=60.3913&lon=5.3221#map=11/60.3913/5.3221">Bergen</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=69.6647&lon=18.9541#map=11/69.6647/18.9541">Tromsø</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=62.4750&lon=6.1475#map=11/62.4750/6.1475">Ålesund</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=68.1&lon=14.25#map=11/68.1/14.25">Lofoten (Reine)</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=62.1078&lon=7.1685#map=11/62.1078/7.1685">Geirangerfjord</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=58.9732&lon=5.7327#map=11/58.9732/5.7327">Stavanger</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=62.7558&lon=7.2592#map=11/62.7558/7.2592">Molde</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=68.83&lon=15.31#map=11/68.83/15.31">Sortland</a></li>
+<li><a href="https://www.openstreetmap.org/?lat=61.82&lon=5.06#map=11/61.82/5.06">Florø</a></li>
+</ul>
+<p>Source: <a href="https://www.openstreetmap.org">OpenStreetMap</a>.</p>
+</section>
+
+<section id="sources">
+<h2>Image Credits &amp; Licences</h2>
+<p>All photographs are sourced from <strong>Wikimedia Commons</strong> under permissible licences (CC BY, CC BY‑SA, Unsplash). Credit details are listed beside each image and in the table below.</p>
+<table>
+<thead><tr><th>Image</th><th>Source</th><th>Licence</th></tr></thead>
+<tbody>
+<tr><td>Net boat with sails</td><td>https://commons.wikimedia.org/wiki/File:Net_boat_with_sails.jpg</td><td>CC BY 4.0</td></tr>
+<tr><td>Seilskute bygging Moldegård</td><td>https://commons.wikimedia.org/wiki/File:Seilskute_bygging_Moldeg%C3%A5rd.png</td><td>CC BY‑SA 3.0</td></tr>
+<tr><td>Seiling i Trondheimsfjorden</td><td>https://commons.wikimedia.org/wiki/File:Seiling_i_Trondheimsfjorden.jpg</td><td>CC BY‑SA 3.0</td></tr>
+<tr><td>Tjøme Vrengensundet</td><td>https://commons.wikimedia.org/wiki/File:Tjøme_Vrengensundet_a.JPG</td><td>CC BY‑SA 3.0</td></tr>
+<tr><td>Bergen view</td><td>https://commons.wikimedia.org/wiki/File:Bergen_view.jpg</td><td>CC BY 4.0</td></tr>
+<tr><td>Arctic Cathedral Tromsø</td><td>https://commons.wikimedia.org/wiki/File:Arctic_Cathedral.JPG</td><td>CC BY 4.0</td></tr>
+<tr><td>Ålesund from Aksla</td><td>https://commons.wikimedia.org/wiki/File:%C3%85lesund_view_from_Aksla_-_panoramio_%283%29.jpg</td><td>CC BY 4.0</td></tr>
+<tr><td>Lofoten – Reine</td><td>https://commons.wikimedia.org/wiki/File:Lofoten_-_Fischerdorf_Reine.jpg</td><td>CC BY 4.0</td></tr>
+<tr><td>Geiranger Skageflå</td><td>https://commons.wikimedia.org/wiki/File:Geiranger_Skagefl%C3%A5_CC_BY-SA_3.0.jpg</td><td>CC BY‑SA 3.0</td></tr>
+<tr><td>Stavanger (Unsplash)</td><td>https://commons.wikimedia.org/wiki/File:Stavanger%2C_Norway_%28Unsplash%29.jpg</td><td>Unsplash licence</td></tr>
+</tbody>
+</table>
+<p>If you reuse any image, include the attribution as shown.</p>
+</section>
+
+<div id="lightbox">
+<span class="close">&times;</span>
+<img id="lightbox-img" src="" alt="">
+<p id="lightbox-caption" class="caption"></p>
+</div>
+
+<footer>
+<p>&copy; 2025 Discover Norway – a non‑commercial travel‑magazine prototype. Expand later with Sweden, Denmark, Finland and Iceland.</p>
+</footer>
+
+<script>
+(()=>{
+  // Lightbox
+  const lb=document.getElementById('lightbox');
+  const lbimg=document.getElementById('lightbox-img');
+  const lbcap=document.getElementById('lightbox-caption');
+  const close=document.querySelector('#lightbox .close');
+  const imgs=document.querySelectorAll('.zoomable');
+  imgs.forEach(el=>{
+    const imgEl=el.tagName==='IMG'?el:el.querySelector('img');
+    if(!imgEl) return;
+    el.addEventListener('click',()=>{
+      lbimg.src=imgEl.src;
+      lbcap.textContent=(imgEl.alt||'')+(el.dataset.credit? ' — '+el.dataset.credit : '');
+      lb.classList.add('open');
+    });
+  });
+  close.addEventListener('click',()=>lb.classList.remove('open'));
+  lb.addEventListener('click',e=>{
+    if(e.target===lb) lb.classList.remove('open');
+  });
+})();
+
+(()=>{
+  // Mobile nav toggle
+  const togg=document.querySelector('.nav-toggle');
+  const nav=document.getElementById('navLinks');
+  if(!togg||!nav) return;
+  togg.addEventListener('click',()=>{
+    nav.classList.toggle('active');
+    togg.setAttribute('aria-expanded', nav.classList.contains('active'));
+  });
+  nav.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click',()=> nav.classList.remove('active'));
+  });
+})();
+</script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+  var m=L.map('norway-map',{scrollWheelZoom:false}).setView([64.5,12.0],4);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(m);
+  var icon=L.icon({iconUrl:'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',iconSize:[24,41],iconAnchor:[12,41],popupAnchor:[1,-38]});
+  var dests=[['Oslo',59.9139,10.7522],['Bergen',60.3913,5.3221],['Tromsø',69.6647,18.9541],['Ålesund',62.475,6.1475],['Lofoten (Reine)',68.1,14.25],['Geirangerfjord',62.1078,7.1685],['Stavanger',58.9732,5.7327],['Molde',62.7558,7.2592],['Sortland',68.83,15.31],['Florø',61.82,5.06]];
+  dests.forEach(function(d){ L.marker([d[1],d[2]],{icon:icon}).addTo(m).bindPopup(d[0]); });
+})();
+</script>
+</body>
+</html>
